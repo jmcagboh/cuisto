@@ -184,3 +184,4 @@ L’emblème s’affiche devant le nom dans la barre de navigation (CSS `.logo::
 - Logo (dossier `logo/`, `favicon.svg`) affiché devant le nom ; « Cui » en menthe sur le bandeau sombre du haut de page (lisibilité), en vert une fois le bandeau blanc.
 - Menu ordinateur : espacement réduit (CSS responsive), tout tient sur une ligne, « À propos » ne se coupe plus (testé de 769 à 1280 px).
 - Bouton d'appel : icône recentrée optiquement.
+- Application installable (PWA) : `manifest.webmanifest`, `sw.js` (service worker minimal, sans cache), dossier `icons/` (192, 512, maskable, apple-touch-icon), balises ajoutées aux 6 pages. Sur téléphone : menu du navigateur → « Ajouter à l'écran d'accueil » / « Installer l'application ».
