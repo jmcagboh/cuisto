@@ -176,3 +176,11 @@ Pousser le dossier sur GitHub, puis activer **GitHub Pages** sur la branche prin
 ---
 
 *Projet de Jmc AGBOH.*
+
+## Logo
+L’emblème s’affiche devant le nom dans la barre de navigation (CSS `.logo::before`). Dossier `logo/` : `logo.svg` / `logo.png` (emblème + nom), `logo-icon.svg` / `logo-icon.png` (emblème seul). `favicon.svg` (icône d'onglet) est référencé par toutes les pages. Couleurs = celles de `site.config.js` (vert #006a4e, orange #fb911f, menthe #2ce0bd) ; pour un autre restaurant, modifier ces valeurs dans les SVG.
+
+### 2026-11-19
+- Logo (dossier `logo/`, `favicon.svg`) affiché devant le nom ; « Cui » en menthe sur le bandeau sombre du haut de page (lisibilité), en vert une fois le bandeau blanc.
+- Menu ordinateur : espacement réduit (CSS responsive), tout tient sur une ligne, « À propos » ne se coupe plus (testé de 769 à 1280 px).
+- Bouton d'appel : icône recentrée optiquement.

@@ -211,12 +211,22 @@ header.sticky .navbar li a {
     display: inline-block;
     position: relative;
     line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
+.logo::after { content: none; display: none; }
+
+/* emblème du logo devant le nom */
 .logo::before,
-.logo::after {
-    content: none;
-    display: none;
+.auth-logo::before {
+    content: '';
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    margin-right: .3em;
+    vertical-align: -0.22em;
+    background: url(logo/logo-icon.svg) center / contain no-repeat;
 }
 
 .logo span{
@@ -2318,7 +2328,7 @@ header.sticky .menuToggle.active { background-color: rgba(0, 106, 78, 0.22); }
     color: #fff;
     box-shadow: 0 12px 30px rgba(231, 131, 10, 0.4);
 }
-.call-fab svg { width: 24px; height: 24px; }
+.call-fab svg { width: 24px; height: 24px; transform: translate(1px, -1px); } /* centre optique du combiné */
 @media (max-width: 768px) { .call-fab { display: grid; } }
 
 .open-badge {
@@ -2574,3 +2584,21 @@ header.sticky .menuToggle.active { background-color: rgba(0, 106, 78, 0.22); }
 }
 label.admin-button { display: inline-block; text-align: center; box-sizing: border-box; }
 .dish-admin-fields [hidden] { display: none !important; }
+
+/* logo lisible sur le bandeau sombre (haut de page) : « Cui » en menthe, vert une fois le bandeau blanc */
+header:not(.sticky) .logo span { color: var(--mint); }
+header.sticky .logo span { color: var(--brand); }
+
+/* menu ordinateur : espacement réduit pour tout tenir sur une ligne (« À propos » ne se coupe plus) */
+@media (min-width: 769px) {
+    header .navbar li { margin: 0 clamp(4px, 1vw, 16px); }
+    .navbar a { margin-left: 0; white-space: nowrap; }
+    header .navbar li a { font-size: clamp(.78rem, 1.15vw, 1rem); }
+    .btn-reserve { padding: 10px clamp(12px, 1.6vw, 25px); }
+}
+@media (min-width: 769px) and (max-width: 900px) {
+    header, header.sticky { padding-left: 12px; padding-right: 12px; }
+    header .navbar li { margin: 0 3px; }
+    header .navbar li a { font-size: .72rem; }
+    .btn-reserve { padding: 8px 10px; }
+}
