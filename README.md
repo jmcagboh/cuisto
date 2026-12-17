@@ -11,6 +11,7 @@ Site en ligne : https://jmcagboh.github.io/cuisto/
 ## Fonctionnalités
 
 **Pour les clients**
+- **Mode sombre** disponible sur toutes les pages, avec un bouton persistant entre les visites.
 - Menu illustré, cliquable : un clic sur un plat l'ajoute à la commande.
 - Commande avec total calculé, retrait ou livraison (adresse ou position GPS), paiement sur place ou à la livraison.
 - Réservation de table (date, heure, nombre de personnes).
