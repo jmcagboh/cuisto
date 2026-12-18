@@ -15,7 +15,7 @@ window.SITE = {
   whatsapp: '22871645867',     // numéro WhatsApp : indicatif + numéro, sans « + »
   email: 'jeanagboh86@gmail.com',
   address: 'Lomé, Togo',
-  instagram: '',               // nom d'utilisateur Instagram (laisser vide = icône masquée)
+  instagram: 'jmcagboh',       // nom d'utilisateur Instagram
   mapEmbed: 'https://www.openstreetmap.org/export/embed.html?bbox=1.1827%2C6.1061%2C1.2763%2C6.1838&layer=mapnik&marker=6.1467%2C1.2218',
 
   // --- Horaires (days : 0 = dimanche … 6 = samedi ; jour absent de la liste = fermé) ---
