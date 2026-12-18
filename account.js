@@ -15,6 +15,33 @@ const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => (
 ));
 const dateTime = (iso) => new Date(iso).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
 
+const accountMenuToggle = $('accountMenuToggle');
+const accountMenu = $('accountNav');
+const accountMenuBackdrop = $('accountMenuBackdrop');
+function setAccountMenuOpen(open, returnFocus = true) {
+  const wasOpen = accountMenuToggle.getAttribute('aria-expanded') === 'true';
+  document.body.classList.toggle('account-menu-open', open);
+  accountMenuToggle.setAttribute('aria-expanded', String(open));
+  accountMenuToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  accountMenuBackdrop.hidden = !open;
+  if (open) accountMenu.querySelector('a')?.focus();
+  else if (wasOpen && returnFocus) accountMenuToggle.focus();
+}
+
+accountMenuToggle.addEventListener('click', () => {
+  setAccountMenuOpen(accountMenuToggle.getAttribute('aria-expanded') !== 'true');
+});
+accountMenuBackdrop.addEventListener('click', () => setAccountMenuOpen(false));
+accountMenu.addEventListener('click', (event) => {
+  if (event.target.closest('a')) setAccountMenuOpen(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && accountMenuToggle.getAttribute('aria-expanded') === 'true') setAccountMenuOpen(false);
+});
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 900 && accountMenuToggle.getAttribute('aria-expanded') === 'true') setAccountMenuOpen(false, false);
+});
+
 /* ---------- notifications visibles (toast) ---------- */
 const toast = document.createElement('div');
 toast.className = 'toast';
@@ -106,6 +133,7 @@ async function loadReservations() {
 
 async function showUser(user) {
   const meta = user.user_metadata || {};
+  document.body.classList.add('account-signed-in');
   $('guestView').hidden = true;
   $('userView').hidden = false;
   $('welcome').textContent = meta.full_name ? `Bonjour ${meta.full_name}` : 'Bonjour';
@@ -121,6 +149,7 @@ async function showUser(user) {
 }
 
 function showGuest() {
+  document.body.classList.remove('account-signed-in');
   $('userView').hidden = true;
   $('guestView').hidden = false;
 }

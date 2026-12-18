@@ -64,14 +64,42 @@ create table if not exists public.admins (
     user_id uuid primary key references auth.users (id) on delete cascade
 );
 
+create table if not exists public.employees (
+    user_id    uuid primary key references auth.users (id) on delete cascade,
+    created_at timestamptz not null default now()
+);
+alter table public.employees enable row level security;
+revoke all on public.employees from anon, authenticated;
+grant select, insert on public.admins, public.employees to service_role;
+
 create or replace function public.is_admin()
 returns boolean
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
     select exists (select 1 from public.admins where user_id = auth.uid());
+$$;
+
+create or replace function public.is_employee()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+    select exists (select 1 from public.employees where user_id = auth.uid());
+$$;
+
+create or replace function public.is_staff()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+    select public.is_admin() or public.is_employee();
 $$;
 
 -- ---------- Commandes ----------
@@ -282,27 +310,27 @@ drop policy if exists contact_insert on public.contact_messages;
 create policy contact_insert on public.contact_messages
     for insert to anon, authenticated with check (status = 'Nouveau');
 
--- Administrateur : lecture + mise à jour des statuts
+-- Équipe : lecture + mise à jour des statuts seulement (les droits SQL sont limités aux colonnes status)
 drop policy if exists orders_admin_select on public.orders;
-create policy orders_admin_select on public.orders for select to authenticated using (public.is_admin());
+create policy orders_admin_select on public.orders for select to authenticated using (public.is_staff());
 drop policy if exists orders_admin_update on public.orders;
 create policy orders_admin_update on public.orders for update to authenticated
-    using (public.is_admin()) with check (public.is_admin());
+    using (public.is_staff()) with check (public.is_staff());
 
 drop policy if exists order_items_admin_select on public.order_items;
-create policy order_items_admin_select on public.order_items for select to authenticated using (public.is_admin());
+create policy order_items_admin_select on public.order_items for select to authenticated using (public.is_staff());
 
 drop policy if exists reservations_admin_select on public.reservations;
-create policy reservations_admin_select on public.reservations for select to authenticated using (public.is_admin());
+create policy reservations_admin_select on public.reservations for select to authenticated using (public.is_staff());
 drop policy if exists reservations_admin_update on public.reservations;
 create policy reservations_admin_update on public.reservations for update to authenticated
-    using (public.is_admin()) with check (public.is_admin());
+    using (public.is_staff()) with check (public.is_staff());
 
 drop policy if exists contact_admin_select on public.contact_messages;
-create policy contact_admin_select on public.contact_messages for select to authenticated using (public.is_admin());
+create policy contact_admin_select on public.contact_messages for select to authenticated using (public.is_staff());
 drop policy if exists contact_admin_update on public.contact_messages;
 create policy contact_admin_update on public.contact_messages for update to authenticated
-    using (public.is_admin()) with check (public.is_admin());
+    using (public.is_staff()) with check (public.is_staff());
 
 -- ---------- Droits d'accès (au plus juste) ----------
 revoke all on public.dishes, public.admins, public.orders, public.order_items,
@@ -311,7 +339,8 @@ revoke all on public.dishes, public.admins, public.orders, public.order_items,
 grant usage on schema public to anon, authenticated;
 grant select on public.dishes to anon, authenticated;
 grant insert on public.reservations, public.contact_messages to anon, authenticated;
-grant select, update on public.orders, public.reservations, public.contact_messages to authenticated;
+grant select on public.orders, public.reservations, public.contact_messages to authenticated;
+grant update (status) on public.orders, public.reservations, public.contact_messages to authenticated;
 grant select on public.order_items to authenticated;
 
 revoke all on function public.create_order(text, text, jsonb, text, text, text, double precision, double precision, text, uuid) from public;
@@ -326,6 +355,10 @@ revoke all on function public.claim_game_reward(integer) from public, anon;
 grant execute on function public.claim_game_reward(integer) to authenticated;
 revoke all on function public.is_admin() from public;
 grant execute on function public.is_admin() to authenticated;
+revoke all on function public.is_employee() from public, anon;
+grant execute on function public.is_employee() to authenticated;
+revoke all on function public.is_staff() from public, anon;
+grant execute on function public.is_staff() to authenticated;
 
 -- ============================================================
 -- Comptes clients (facultatifs) : chacun ne voit que SES commandes et réservations.
@@ -395,11 +428,11 @@ create policy chat_own_insert on public.chat_messages for insert to authenticate
     with check (user_id = auth.uid() and sender = 'client');
 
 drop policy if exists chat_admin_select on public.chat_messages;
-create policy chat_admin_select on public.chat_messages for select to authenticated using (public.is_admin());
+create policy chat_admin_select on public.chat_messages for select to authenticated using (public.is_staff());
 
 drop policy if exists chat_admin_insert on public.chat_messages;
 create policy chat_admin_insert on public.chat_messages for insert to authenticated
-    with check (public.is_admin() and sender = 'admin');
+    with check (public.is_staff() and sender = 'admin');
 
 revoke all on public.chat_messages from anon, authenticated;
 grant select, insert on public.chat_messages to authenticated;

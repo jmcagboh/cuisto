@@ -15,8 +15,26 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 </head>
 <body class="auth-page account-page">
-    <main class="auth-card account-card">
-        <a class="auth-logo" href="index.html" data-logo data-split="1"><span>C</span>uisto</a>
+    <header class="account-header">
+        <div class="account-header-inner">
+            <a class="auth-logo account-logo" href="index.html" data-logo data-split="1"><span>C</span>uisto</a>
+            <button id="accountMenuToggle" class="account-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="accountNav">
+                <span class="account-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+            <nav id="accountNav" class="account-nav" aria-label="Navigation principale">
+                <a href="index.html">Accueil</a>
+                <a href="index.html#menu">Menu</a>
+                <a href="plats.html">Carte complète</a>
+                <a href="index.html#reservation">Réservation</a>
+                <a href="messages.html">Messagerie</a>
+                <a href="compte.html" aria-current="page">Mon compte</a>
+            </nav>
+        </div>
+    </header>
+    <button id="accountMenuBackdrop" class="account-menu-backdrop" type="button" aria-label="Fermer le menu" hidden></button>
+
+    <main class="account-main">
+    <div class="auth-card account-card">
 
         <!-- ===== Visiteur : connexion / inscription ===== -->
         <section id="guestView" class="account-view" hidden>
@@ -52,26 +70,34 @@
         </section>
 
         <!-- ===== Client connecté ===== -->
-        <section id="userView" class="account-view" hidden>
-            <p class="auth-kicker">Espace client</p>
-            <h1 id="welcome">Bonjour</h1>
-            <p id="userEmail" class="auth-intro"></p>
+        <section id="userView" class="account-view account-user-view" hidden>
+            <div class="account-profile-column">
+                <p class="auth-kicker">Espace client</p>
+                <h1 id="welcome">Bonjour</h1>
+                <p id="userEmail" class="auth-intro"></p>
 
-            <form id="profileForm" class="auth-form profile-form">
-                <label for="profileName">Nom</label>
-                <input id="profileName" type="text" autocomplete="name" minlength="2" maxlength="80" required>
-                <label for="profilePhone">Téléphone</label>
-                <input id="profilePhone" type="tel" autocomplete="tel" minlength="6" maxlength="20" required>
-                <label for="profileAddress">Adresse de livraison habituelle (facultatif)</label>
-                <input id="profileAddress" type="text" autocomplete="street-address" maxlength="300" placeholder="Quartier, rue, repère...">
-                <button class="auth-submit" type="submit">Enregistrer mes informations</button>
-            </form>
+                <form id="profileForm" class="auth-form profile-form">
+                    <label for="profileName">Nom</label>
+                    <input id="profileName" type="text" autocomplete="name" minlength="2" maxlength="80" required>
+                    <label for="profilePhone">Téléphone</label>
+                    <input id="profilePhone" type="tel" autocomplete="tel" minlength="6" maxlength="20" required>
+                    <label for="profileAddress">Adresse de livraison habituelle (facultatif)</label>
+                    <input id="profileAddress" type="text" autocomplete="street-address" maxlength="300" placeholder="Quartier, rue, repère...">
+                    <button class="auth-submit" type="submit">Enregistrer mes informations</button>
+                </form>
+            </div>
 
-            <h2 class="history-title">Mes commandes <span id="ordersCount" class="count zero">0</span></h2>
-            <div id="ordersList" class="history-list"><p class="empty">Chargement...</p></div>
+            <div class="account-history-grid">
+                <section class="account-history-card">
+                    <h2 class="history-title">Mes commandes <span id="ordersCount" class="count zero">0</span></h2>
+                    <div id="ordersList" class="history-list"><p class="empty">Chargement...</p></div>
+                </section>
 
-            <h2 class="history-title">Mes réservations <span id="reservationsCount" class="count zero">0</span></h2>
-            <div id="reservationsList" class="history-list"><p class="empty">Chargement...</p></div>
+                <section class="account-history-card">
+                    <h2 class="history-title">Mes réservations <span id="reservationsCount" class="count zero">0</span></h2>
+                    <div id="reservationsList" class="history-list"><p class="empty">Chargement...</p></div>
+                </section>
+            </div>
 
             <div class="account-actions">
                 <a class="admin-button secondary" href="index.html#commande">Commander</a>
@@ -82,6 +108,7 @@
 
         <p id="accountMessage" class="auth-message" role="status" aria-live="polite"></p>
         <p class="account-back"><a href="index.html">← Retour au site</a></p>
+    </div>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

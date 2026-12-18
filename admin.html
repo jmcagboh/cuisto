@@ -15,59 +15,160 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 </head>
 <body class="admin-page">
-    <main class="admin-shell">
-        <header class="admin-header">
-            <a class="auth-logo" href="index.html" data-logo data-split="1"><span>C</span>uisto</a>
-            <div class="admin-tools">
-                <span id="adminUser" class="admin-user"></span>
-                <span id="adminUpdated" class="admin-updated"></span>
-                <button id="adminAlerts" class="admin-button secondary" type="button" aria-pressed="false">🔔 Activer les alertes</button>
-                <button id="adminRefresh" class="admin-button secondary" type="button">Actualiser</button>
-                <button id="adminLogout" class="admin-button" type="button">Se déconnecter</button>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <button class="admin-brand" type="button" data-admin-view="dashboard" data-logo data-split="1"><span>C</span>uisto</button>
+                <button id="adminMenuToggle" class="admin-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="adminSidebarMenu">
+                    <span class="admin-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                </button>
             </div>
-        </header>
-
-        <p class="auth-kicker">Tableau de bord</p>
-        <h1 class="admin-title">Demandes des clients</h1>
-        <p class="admin-help"><a href="#menuBlock">Gérer le menu et les prix ↓</a></p>
-        <p id="adminMessage" class="auth-message" role="status" aria-live="polite"></p>
-
-        <div class="admin-block">
-            <h2>Commandes <span id="orderCount" class="count zero">0</span></h2>
-            <div id="orderList" class="record-list"><p class="empty">Chargement...</p></div>
-        </div>
-
-        <div class="admin-block">
-            <h2>Réservations <span id="reservationCount" class="count zero">0</span></h2>
-            <div id="reservationList" class="record-list"><p class="empty">Chargement...</p></div>
-        </div>
-
-        <div class="admin-block">
-            <h2>Messagerie clients <span id="chatCount" class="count zero">0</span></h2>
-            <div id="chatList" class="convo-list"><p class="empty">Chargement...</p></div>
-        </div>
-
-        <div class="admin-block" id="siteImagesBlock">
-            <h2>Photos du site</h2>
-            <p class="admin-help">Changez la photo de la page d'accueil et celle de la section « À propos ». La nouvelle photo remplace l'ancienne tout de suite sur le site.</p>
-            <div id="siteImages" class="site-photo-list"><p class="empty">Chargement...</p></div>
-        </div>
-
-        <div class="admin-block" id="menuBlock">
-            <h2>Menu et carte complète <span id="dishCount" class="count zero">0</span></h2>
-            <p class="admin-help">Les changements apparaissent tout de suite sur le site. Le <strong>menu principal</strong> se commande en ligne (et alimente le jeu). La <strong>carte complète</strong> liste les autres plats, avec une demande de disponibilité. Pour retirer un plat sans le supprimer, décochez « Visible sur le site ».</p>
-            <div class="dish-add-bar">
-                <button id="addDish" class="admin-button" type="button">+ Ajouter au menu principal</button>
-                <button id="addCarte" class="admin-button secondary" type="button">+ Ajouter à la carte complète</button>
+            <p class="admin-sidebar-caption">ESPACE RESTAURANT</p>
+            <div id="adminSidebarMenu" class="admin-sidebar-menu">
+                <nav id="adminNav" class="admin-nav" aria-label="Navigation administration">
+                    <button class="active" type="button" data-admin-view="dashboard" aria-current="page"><span aria-hidden="true">⌂</span> Vue d’ensemble</button>
+                    <button type="button" data-admin-view="ordersBlock"><span aria-hidden="true">▤</span> Commandes <span id="navOrderCount" class="admin-nav-count" hidden></span></button>
+                    <button type="button" data-admin-view="reservationsBlock"><span aria-hidden="true">▦</span> Réservations <span id="navReservationCount" class="admin-nav-count" hidden></span></button>
+                    <button type="button" data-admin-view="menuBlock" data-admin-only><span aria-hidden="true">♨</span> Menu & carte</button>
+                    <button type="button" data-admin-view="chatBlock"><span aria-hidden="true">☏</span> Messagerie <span id="navChatCount" class="admin-nav-count" hidden></span></button>
+                    <button type="button" data-admin-view="messageBlock"><span aria-hidden="true">✉</span> Messages reçus <span id="navMessageCount" class="admin-nav-count" hidden></span></button>
+                    <button type="button" data-admin-view="siteImagesBlock" data-admin-only><span aria-hidden="true">⚙</span> Photos du site</button>
+                    <button type="button" data-admin-view="staffBlock" data-admin-only hidden><span aria-hidden="true">♙</span> Comptes équipe</button>
+                </nav>
+                <div class="admin-sidebar-bottom">
+                    <a href="index.html"><span aria-hidden="true">↗</span> Voir le site public</a>
+                    <button id="adminLogout" type="button"><span aria-hidden="true">⇥</span> Se déconnecter</button>
+                </div>
             </div>
-            <div id="dishList" class="dish-admin-list"><p class="empty">Chargement...</p></div>
-        </div>
+        </aside>
+        <button id="adminMenuBackdrop" class="admin-menu-backdrop" type="button" aria-label="Fermer le menu" hidden></button>
 
-        <div class="admin-block">
-            <h2>Messages reçus <span id="messageCount" class="count zero">0</span></h2>
-            <div id="messageList" class="record-list"><p class="empty">Chargement...</p></div>
-        </div>
-    </main>
+        <main class="admin-shell">
+            <header class="admin-header">
+                <div>
+                    <p class="admin-eyebrow">ESPACE DE GESTION</p>
+                    <p class="admin-welcome">Bonjour, <strong id="adminGreeting">équipe Cuisto</strong></p>
+                    <p id="adminUpdated" class="admin-updated">Chargement des données…</p>
+                </div>
+                <div class="admin-tools">
+                    <span id="adminUser" class="admin-user"></span>
+                    <button id="openPasswordDialog" class="admin-button secondary" type="button">🔑 Mot de passe</button>
+                    <button id="adminAlerts" class="admin-button secondary" type="button" aria-pressed="false">🔔 Activer les alertes</button>
+                    <button id="adminRefresh" class="admin-button" type="button">↻ Actualiser</button>
+                </div>
+            </header>
+
+            <section id="dashboard" class="admin-overview" data-admin-panel="dashboard" aria-labelledby="dashboardTitle">
+                <div class="admin-overview-heading">
+                    <div>
+                        <p class="admin-eyebrow">VOTRE RESTAURANT EN UN COUP D’ŒIL</p>
+                        <h1 id="dashboardTitle" class="admin-title">Tableau de bord</h1>
+                        <p class="admin-overview-copy">Suivez l’activité et gérez les demandes de vos clients.</p>
+                    </div>
+                    <button class="admin-overview-cta" type="button" data-admin-view="menuBlock" data-admin-only>Gérer le menu <span aria-hidden="true">→</span></button>
+                </div>
+                <p id="adminMessage" class="auth-message" role="status" aria-live="polite"></p>
+
+                <div class="admin-stat-grid">
+                    <button class="admin-stat-card stat-orders" type="button" data-admin-view="ordersBlock">
+                        <span class="admin-stat-icon" aria-hidden="true">▤</span>
+                        <span class="admin-stat-label">Commandes</span>
+                        <strong id="dashboardOrders" class="admin-stat-value">—</strong>
+                        <span id="dashboardOrdersFresh" class="admin-stat-note">Chargement…</span>
+                    </button>
+                    <button class="admin-stat-card stat-reservations" type="button" data-admin-view="reservationsBlock">
+                        <span class="admin-stat-icon" aria-hidden="true">▦</span>
+                        <span class="admin-stat-label">Réservations</span>
+                        <strong id="dashboardReservations" class="admin-stat-value">—</strong>
+                        <span id="dashboardReservationsFresh" class="admin-stat-note">Chargement…</span>
+                    </button>
+                    <button class="admin-stat-card stat-menu" type="button" data-admin-view="menuBlock" data-admin-only>
+                        <span class="admin-stat-icon" aria-hidden="true">♨</span>
+                        <span class="admin-stat-label">Plats à la carte</span>
+                        <strong id="dashboardDishes" class="admin-stat-value">—</strong>
+                        <span class="admin-stat-note">Plats et spécialités</span>
+                    </button>
+                    <button class="admin-stat-card stat-messages" type="button" data-admin-view="chatBlock">
+                        <span class="admin-stat-icon" aria-hidden="true">☏</span>
+                        <span class="admin-stat-label">Messages clients</span>
+                        <strong id="dashboardChats" class="admin-stat-value">—</strong>
+                        <span id="dashboardChatsFresh" class="admin-stat-note">Chargement…</span>
+                    </button>
+                </div>
+
+                <div class="admin-shortcuts">
+                    <button type="button" data-admin-view="ordersBlock"><span class="admin-shortcut-icon">↗</span><span><strong>Traiter les commandes</strong><small>Voir les nouvelles demandes et mettre à jour leur statut.</small></span><span class="admin-shortcut-arrow">→</span></button>
+                    <button type="button" data-admin-view="reservationsBlock"><span class="admin-shortcut-icon">◷</span><span><strong>Consulter les réservations</strong><small>Retrouver les demandes de table et confirmer les disponibilités.</small></span><span class="admin-shortcut-arrow">→</span></button>
+                    <button type="button" data-admin-view="chatBlock"><span class="admin-shortcut-icon">✉</span><span><strong>Répondre aux clients</strong><small>Ouvrir les conversations et les messages reçus.</small></span><span class="admin-shortcut-arrow">→</span></button>
+                </div>
+            </section>
+
+            <section class="admin-block" id="ordersBlock" data-admin-panel="ordersBlock" aria-labelledby="ordersTitle" hidden>
+                <h2 id="ordersTitle">Commandes <span id="orderCount" class="count zero">0</span></h2>
+                <div id="orderList" class="record-list"><p class="empty">Chargement...</p></div>
+            </section>
+
+            <section class="admin-block" id="reservationsBlock" data-admin-panel="reservationsBlock" aria-labelledby="reservationsTitle" hidden>
+                <h2 id="reservationsTitle">Réservations <span id="reservationCount" class="count zero">0</span></h2>
+                <div id="reservationList" class="record-list"><p class="empty">Chargement...</p></div>
+            </section>
+
+            <section class="admin-block" id="chatBlock" data-admin-panel="chatBlock" aria-labelledby="chatTitle" hidden>
+                <h2 id="chatTitle">Messagerie clients <span id="chatCount" class="count zero">0</span></h2>
+                <div id="chatList" class="convo-list"><p class="empty">Chargement...</p></div>
+            </section>
+
+            <section class="admin-block" id="siteImagesBlock" data-admin-panel="siteImagesBlock" data-admin-only aria-labelledby="siteImagesTitle" hidden>
+                <h2 id="siteImagesTitle">Photos du site</h2>
+                <p class="admin-help">Changez la photo de la page d'accueil et celle de la section « À propos ». La nouvelle photo remplace l'ancienne tout de suite sur le site.</p>
+                <div id="siteImages" class="site-photo-list"><p class="empty">Chargement...</p></div>
+            </section>
+
+            <section class="admin-block" id="menuBlock" data-admin-panel="menuBlock" data-admin-only aria-labelledby="menuTitle" hidden>
+                <h2 id="menuTitle">Menu et carte complète <span id="dishCount" class="count zero">0</span></h2>
+                <p class="admin-help">Les changements apparaissent tout de suite sur le site. Le <strong>menu principal</strong> se commande en ligne (et alimente le jeu). La <strong>carte complète</strong> liste les autres plats, avec une demande de disponibilité. Pour retirer un plat sans le supprimer, décochez « Visible sur le site ».</p>
+                <div class="dish-add-bar">
+                    <button id="addDish" class="admin-button" type="button">+ Ajouter au menu principal</button>
+                    <button id="addCarte" class="admin-button secondary" type="button">+ Ajouter à la carte complète</button>
+                </div>
+                <div id="dishList" class="dish-admin-list"><p class="empty">Chargement...</p></div>
+            </section>
+
+            <section class="admin-block" id="messageBlock" data-admin-panel="messageBlock" aria-labelledby="messageTitle" hidden>
+                <h2 id="messageTitle">Messages reçus <span id="messageCount" class="count zero">0</span></h2>
+                <div id="messageList" class="record-list"><p class="empty">Chargement...</p></div>
+            </section>
+
+            <section class="admin-block" id="staffBlock" data-admin-panel="staffBlock" data-admin-only aria-labelledby="staffTitle" hidden>
+                <h2 id="staffTitle">Comptes de l’équipe</h2>
+                <p class="admin-help">Les administrateurs gèrent tout le site. Les employés peuvent traiter les demandes des clients, sans modifier le menu ni les prix.</p>
+                <form id="staffCreateForm" class="staff-create-form">
+                    <label>Adresse e-mail<input name="email" type="email" autocomplete="off" maxlength="254" required></label>
+                    <label>Mot de passe provisoire<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+                    <label>Rôle<select name="role" required><option value="employee">Employé</option><option value="admin">Administrateur</option></select></label>
+                    <button id="staffCreateButton" class="admin-button" type="submit">Créer le compte</button>
+                </form>
+                <p class="admin-help">Transmettez le mot de passe provisoire de manière sécurisée. Chaque membre peut le modifier depuis son compte.</p>
+                <div id="staffList" class="staff-list"><p class="empty">Chargement...</p></div>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="passwordDialog" class="admin-dialog" aria-labelledby="passwordDialogTitle">
+        <form id="passwordForm" class="password-change-form">
+            <button id="closePasswordDialog" class="admin-dialog-close" type="button" aria-label="Fermer">×</button>
+            <p class="admin-eyebrow">SÉCURITÉ DU COMPTE</p>
+            <h2 id="passwordDialogTitle">Changer mon mot de passe</h2>
+            <label>Nouveau mot de passe<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+            <label>Confirmer le mot de passe<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+            <p class="admin-help">8 caractères minimum.</p>
+            <div class="admin-dialog-actions">
+                <button class="admin-button secondary" type="button" data-close-password>Annuler</button>
+                <button class="admin-button" type="submit">Enregistrer</button>
+            </div>
+            <p id="passwordMessage" class="auth-message" role="status" aria-live="polite"></p>
+        </form>
+    </dialog>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="config.js"></script>
@@ -79,6 +180,7 @@
         const ORDER_STATUSES = ['Nouvelle', 'En préparation', 'Prête', 'Livrée', 'Annulée'];
         const RESERVATION_STATUSES = ['En attente', 'Confirmée', 'Annulée'];
         const MESSAGE_STATUSES = ['Nouveau', 'Traité'];
+        let currentIsAdmin = false;
 
         // Tout ce qui vient de la base est échappé avant d'être inséré dans le HTML
         const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => (
@@ -110,19 +212,70 @@
             const node = $(id);
             node.textContent = fresh ? `${fresh} nouv. / ${total}` : String(total);
             node.classList.toggle('zero', total === 0);
+
+            const statIds = {
+                orderCount: ['dashboardOrders', 'dashboardOrdersFresh', 'navOrderCount'],
+                reservationCount: ['dashboardReservations', 'dashboardReservationsFresh', 'navReservationCount'],
+                chatCount: ['dashboardChats', 'dashboardChatsFresh', 'navChatCount']
+            }[id];
+            if (!statIds) {
+                if (id === 'messageCount') {
+                    $('navMessageCount').textContent = String(fresh);
+                    $('navMessageCount').hidden = fresh === 0;
+                }
+                return;
+            }
+            const [totalId, freshId, navId] = statIds;
+            $(totalId).textContent = String(total);
+            $(freshId).textContent = fresh ? `${fresh} à traiter` : 'Aucune nouvelle demande';
+            $(navId).textContent = String(fresh);
+            $(navId).hidden = fresh === 0;
+        }
+
+        function showAdminView(view, updateUrl = true) {
+            const adminOnlyViews = ['menuBlock', 'siteImagesBlock', 'staffBlock'];
+            if (adminOnlyViews.includes(view) && !currentIsAdmin) view = 'dashboard';
+
+            const panels = [...document.querySelectorAll('[data-admin-panel]')];
+            const selected = panels.find((panel) => panel.dataset.adminPanel === view);
+            if (!selected) return;
+            panels.forEach((panel) => { panel.hidden = panel !== selected; });
+            document.querySelectorAll('[data-admin-view]').forEach((button) => {
+                const active = button.dataset.adminView === view && button.closest('.admin-nav');
+                button.classList.toggle('active', Boolean(active));
+                if (active) button.setAttribute('aria-current', 'page');
+                else button.removeAttribute('aria-current');
+            });
+            if (updateUrl) {
+                const url = new URL(window.location.href);
+                url.searchParams.set('view', view);
+                window.history.pushState({ adminView: view }, '', url);
+            }
+            window.scrollTo(0, 0);
+            if (view === 'staffBlock') loadStaff();
         }
 
         /* ---------- accès réservé ---------- */
         async function guard() {
             const { data: { session } } = await sb.auth.getSession();
             if (!session) { window.location.replace('login.html'); return false; }
-            const { data: isAdmin, error } = await sb.rpc('is_admin');
-            if (error || isAdmin !== true) {
+            const { data: isStaff, error: staffError } = await sb.rpc('is_staff');
+            if (staffError || isStaff !== true) {
                 await sb.auth.signOut();
                 window.location.replace('login.html');
                 return false;
             }
+            const { data: isAdmin, error: roleError } = await sb.rpc('is_admin');
+            if (roleError) {
+                await sb.auth.signOut();
+                window.location.replace('login.html');
+                return false;
+            }
+            currentIsAdmin = isAdmin === true;
+            document.querySelectorAll('[data-admin-only]').forEach((element) => { element.hidden = !currentIsAdmin; });
             $('adminUser').textContent = session.user.email;
+            const firstName = session.user.email?.split('@')[0].split(/[._-]/)[0];
+            if (firstName) $('adminGreeting').textContent = firstName.charAt(0).toUpperCase() + firstName.slice(1);
             return true;
         }
 
@@ -204,6 +357,24 @@
                 </article>`).join('') : '<p class="empty">Aucun message pour le moment.</p>';
         }
 
+        async function loadStaff() {
+            $('staffList').innerHTML = '<p class="empty">Chargement des comptes...</p>';
+            const { data, error } = await sb.functions.invoke('manage-staff', { body: { action: 'list' } });
+            if (error || data?.error) {
+                $('staffList').innerHTML = '<p class="empty">Impossible de charger les comptes de l’équipe.</p>';
+                say(data?.error || error.message, true);
+                return;
+            }
+            const members = data.members || [];
+            $('staffList').innerHTML = members.length ? members.map((member) => `
+                <article class="staff-row">
+                    <div class="staff-identity">
+                        <strong>${esc(member.email)}<span class="staff-role">${member.role === 'admin' ? 'Administrateur' : 'Employé'}</span></strong>
+                        <small>Compte créé le ${esc(new Date(member.created_at).toLocaleDateString('fr-FR'))}</small>
+                    </div>
+                    ${member.role === 'employee' ? `<button class="admin-button secondary danger" type="button" data-delete-employee="${esc(member.id)}" data-employee-email="${esc(member.email)}">Supprimer l’employé</button>` : ''}
+                </article>`).join('') : '<p class="empty">Aucun compte d’équipe trouvé.</p>';
+        }
 
         /* ---------- messagerie clients ---------- */
         const drafts = new Map();     // brouillons de réponse conservés pendant les actualisations
@@ -452,6 +623,7 @@
             if (error) { $('dishList').innerHTML = '<p class="empty">Impossible de charger le menu.</p>'; return; }
             $('dishCount').textContent = String(data.length);
             $('dishCount').classList.toggle('zero', data.length === 0);
+            $('dashboardDishes').textContent = String(data.filter((dish) => dish.available).length);
             const group = (title, rows) => (rows.length
                 ? `<h3 class="dish-group-title">${title} <span class="count">${rows.length}</span></h3>${rows.map((d) => dishCard(d)).join('')}` : '');
             $('dishList').innerHTML = data.length
@@ -646,6 +818,30 @@
             loadSiteImages();
         });
 
+        const adminSidebar = document.querySelector('.admin-sidebar');
+        const adminMenuToggle = $('adminMenuToggle');
+        const adminMenuBackdrop = $('adminMenuBackdrop');
+        function setAdminMenuOpen(open, returnFocus = true) {
+            const wasOpen = adminSidebar.classList.contains('is-open');
+            adminSidebar.classList.toggle('is-open', open);
+            document.body.classList.toggle('admin-menu-open', open);
+            adminMenuToggle.setAttribute('aria-expanded', String(open));
+            adminMenuToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+            adminMenuBackdrop.hidden = !open;
+            if (open) $('adminNav').querySelector('button:not([hidden])')?.focus();
+            else if (wasOpen && returnFocus) adminMenuToggle.focus();
+        }
+        adminMenuToggle.addEventListener('click', () => {
+            setAdminMenuOpen(adminMenuToggle.getAttribute('aria-expanded') !== 'true');
+        });
+        adminMenuBackdrop.addEventListener('click', () => setAdminMenuOpen(false));
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && adminSidebar.classList.contains('is-open')) setAdminMenuOpen(false);
+        });
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 760 && adminSidebar.classList.contains('is-open')) setAdminMenuOpen(false, false);
+        });
+
         // l'indice du jeu ne concerne que les plats du menu principal
         function syncClueField(form) {
             const field = form.querySelector('.game-clue-field');
@@ -657,6 +853,88 @@
         new MutationObserver(() => document.querySelectorAll('form.dish-admin').forEach(syncClueField))
             .observe($('dishList'), { childList: true });
 
+        document.addEventListener('click', async (event) => {
+            const viewButton = event.target.closest('button[data-admin-view]');
+            if (viewButton) {
+                showAdminView(viewButton.dataset.adminView);
+                setAdminMenuOpen(false);
+                return;
+            }
+            const deleteButton = event.target.closest('[data-delete-employee]');
+            if (!deleteButton || !currentIsAdmin) return;
+            const email = deleteButton.dataset.employeeEmail;
+            if (!window.confirm(`Supprimer le compte employé ${email} ? Cette action est définitive.`)) return;
+            deleteButton.disabled = true;
+            const { data, error } = await sb.functions.invoke('manage-staff', {
+                body: { action: 'deleteEmployee', userId: deleteButton.dataset.deleteEmployee }
+            });
+            if (error || data?.error) {
+                deleteButton.disabled = false;
+                say(data?.error || error.message, true);
+                return;
+            }
+            say(`Le compte employé ${email} a été supprimé.`);
+            await loadStaff();
+        });
+
+        window.addEventListener('popstate', () => {
+            showAdminView(new URLSearchParams(window.location.search).get('view') || 'dashboard', false);
+        });
+
+        $('staffCreateForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!currentIsAdmin) return;
+            const form = event.currentTarget;
+            const button = $('staffCreateButton');
+            button.disabled = true;
+            const { data, error } = await sb.functions.invoke('manage-staff', {
+                body: {
+                    action: 'create',
+                    email: form.elements.email.value.trim(),
+                    password: form.elements.password.value,
+                    role: form.elements.role.value
+                }
+            });
+            button.disabled = false;
+            if (error || data?.error) {
+                say(data?.error || error.message, true);
+                return;
+            }
+            form.reset();
+            say('Le compte a été créé. Transmettez ses identifiants de manière sécurisée.');
+            await loadStaff();
+        });
+
+        const passwordDialog = $('passwordDialog');
+        $('openPasswordDialog').addEventListener('click', () => passwordDialog.showModal());
+        $('closePasswordDialog').addEventListener('click', () => passwordDialog.close());
+        document.querySelector('[data-close-password]').addEventListener('click', () => passwordDialog.close());
+        $('passwordForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const password = form.elements.password.value;
+            const message = $('passwordMessage');
+            if (password !== form.elements.confirmPassword.value) {
+                message.textContent = 'Les deux mots de passe ne correspondent pas.';
+                message.classList.add('error');
+                return;
+            }
+            const submit = form.querySelector('[type="submit"]');
+            submit.disabled = true;
+            const { error } = await sb.auth.updateUser({ password });
+            submit.disabled = false;
+            if (error) {
+                message.textContent = `Changement impossible : ${error.message}`;
+                message.classList.add('error');
+                return;
+            }
+            form.reset();
+            message.textContent = '';
+            message.classList.remove('error');
+            passwordDialog.close();
+            say('Votre mot de passe a été modifié.');
+        });
+
         $('adminRefresh').addEventListener('click', loadAll);
         $('adminLogout').addEventListener('click', async () => {
             await sb.auth.signOut();
@@ -665,9 +943,12 @@
 
         guard().then((allowed) => {
             if (!allowed) return;
+            showAdminView(new URLSearchParams(window.location.search).get('view') || 'dashboard', false);
             loadAll();
-            loadDishes();
-            loadSiteImages();
+            if (currentIsAdmin) {
+                loadDishes();
+                loadSiteImages();
+            }
             // actualisation automatique toutes les 45 s, sauf pendant l'utilisation d'une liste ou d'une réponse
             setInterval(() => { if (!document.activeElement?.matches('select, textarea')) loadAll(); }, 45000);
             // nouvelles demandes : affichage et alerte immédiats

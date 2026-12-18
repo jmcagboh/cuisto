@@ -29,6 +29,9 @@ Site en ligne : https://jmcagboh.github.io/cuisto/
 - **Bouton « Appeler »** flottant sur mobile ; **badge « Ouvert maintenant / Fermé · ouvre à… »** (heure du Togo) sur l'accueil et dans les horaires ; **étiquettes** sur certains plats du menu (Épicé, Grillé…).
 
 **Pour le restaurant** (`login.html` puis `admin.html`)
+- **Tableau de bord par vues** : commandes, réservations, menu, messagerie et réglages s’ouvrent sans faire défiler la page.
+- **Comptes d’équipe** : les administrateurs créent des comptes admin ou employés et peuvent supprimer les employés. Les employés traitent les demandes clients sans accès aux plats, prix, photos ou comptes.
+- Chaque membre de l’équipe peut **changer son mot de passe** depuis l’administration.
 - Commandes, réservations et messages de contact, avec changement de statut.
 - Messagerie clients : conversations regroupées par client, réponse en un clic.
 - **Photos du site** : la photo de la page d'accueil et celle de « À propos » se changent depuis `admin.html` (section « Photos du site »), avec retour possible à la photo d'origine.
@@ -63,12 +66,13 @@ Site en ligne : https://jmcagboh.github.io/cuisto/
 | `messages.html` + `chat.js` | Messagerie (mode compte ou mode WhatsApp) |
 | `compte.html` + `account.js` | Espace client (connexion, inscription, historique) |
 | `login.html` | Connexion administrateur |
-| `admin.html` | Tableau de bord administrateur |
+| `admin.html` | Tableau de bord équipe avec navigation par vues, commandes, réservations, messagerie et gestion des comptes |
 | `site.config.js` | **Réglages du restaurant** : nom, logo, téléphone, WhatsApp, e-mail, adresse, Instagram, horaires, couleurs, mention démo. Seul fichier à modifier pour personnaliser le site |
 | `site.js` | Applique ces réglages à toutes les pages |
 | `style.css` | **Tous** les styles du site, y compris login, admin et compte |
 | `animations.css` | Animations (chargé après `style.css`) |
 | `config.js` | Adresse du projet Supabase et clé publique |
+| `supabase/functions/manage-staff/index.ts` | Fonction Edge sécurisée pour gérer les comptes de l’équipe |
 | `supabase/functions/notify-admin/index.ts` | Fonction Edge : envoi de l'e-mail d'alerte |
 | `schema.sql` | Structure complète de la base de données et règles de sécurité |
 | `images/` | Photos du site |
@@ -91,6 +95,7 @@ Ouvrir le dossier avec VS Code et utiliser l'extension **Live Server** (adresse 
    insert into public.admins (user_id)
    select id from auth.users where email = 'adresse-de-ladmin@exemple.com';
    ```
+5. Pour activer les rôles d’équipe, exécuter à nouveau `schema.sql`, puis déployer la fonction avec Supabase CLI : `supabase link --project-ref VOTRE_REF` et `supabase functions deploy manage-staff`. La clé `SUPABASE_SERVICE_ROLE_KEY` reste dans l’environnement Edge Supabase et ne doit jamais être ajoutée au site.
 
 ### 3. Renseigner `config.js`
 ```js
@@ -125,7 +130,7 @@ Pousser le dossier sur GitHub, puis activer **GitHub Pages** sur la branche prin
 - Un visiteur peut seulement **envoyer** (réservation, message, commande) et jamais lire.
 - La commande passe par la fonction `create_order` : le **prix est recalculé côté base** à partir du plat, le navigateur ne peut pas le modifier.
 - Un client connecté ne lit que **ses** commandes, réservations et messages, et ne peut pas écrire au nom d'un autre.
-- Seuls les comptes listés dans la table `admins` voient et gèrent tout.
+- Les comptes `admins` gèrent tout et les employés (`employees`) ne peuvent traiter que les demandes et messages. L’accès menu/prix/photos/comptes leur est refusé côté interface **et** par les politiques RLS et les privilèges SQL.
 - Messagerie : limite de 20 messages par minute et par client.
 - Récompenses du jeu : créées uniquement par la fonction `claim_game_reward` (client connecté, une par jour), contrôlées et appliquées par `create_order` côté base (propriétaire, non utilisée, non expirée). Le score étant calculé dans le navigateur, la remise reste volontairement petite et limitée.
 - `is_admin()` n'est plus appelable par les visiteurs non connectés.
@@ -146,6 +151,7 @@ Pousser le dossier sur GitHub, puis activer **GitHub Pages** sur la branche prin
 | `chat_reads` | Date du dernier message lu par chaque client (messages non lus) |
 | `site_images` | Photos de l'accueil et de « À propos » choisies par l'administrateur |
 | `admins` | Comptes administrateurs |
+| `employees` | Comptes employés autorisés à traiter les demandes clients |
 
 ---
 

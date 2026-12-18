@@ -54,12 +54,12 @@
             password.type = event.target.checked ? 'text' : 'password';
         });
 
-        // Déjà connecté en tant qu'admin : on va directement au tableau de bord
+        // Déjà connecté comme membre de l'équipe : ouvrir le tableau de bord
         (async () => {
             const { data: { session } } = await sb.auth.getSession();
             if (!session) return;
-            const { data: isAdmin } = await sb.rpc('is_admin');
-            if (isAdmin === true) window.location.replace('admin.html');
+            const { data: isStaff } = await sb.rpc('is_staff');
+            if (isStaff === true) window.location.replace('admin.html');
         })();
 
         form.addEventListener('submit', async (event) => {
@@ -78,10 +78,10 @@
                 return;
             }
 
-            const { data: isAdmin } = await sb.rpc('is_admin');
-            if (isAdmin !== true) {
+            const { data: isStaff, error: roleError } = await sb.rpc('is_staff');
+            if (roleError || isStaff !== true) {
                 await sb.auth.signOut();
-                say('Ce compte n’a pas accès à l’administration.', true);
+                say(roleError ? 'Vérification des droits impossible. Réessayez après la mise à jour de la base.' : 'Ce compte n’a pas accès à l’administration.', true);
                 submit.disabled = false;
                 return;
             }
