@@ -70,6 +70,15 @@
      Les adresses viennent de la table site_images ; la dernière version connue est gardée dans le navigateur
      pour que la bonne photo s'affiche dès le début du chargement. */
   const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\/[^\s"'()]+$/.test(u)) ? u : null;
+  window.safeImageUrl = function (url) {
+    if (!url || typeof url !== 'string') return '';
+    const trimmed = url.trim();
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    if (/^(?:\.\/|\/(?!\/)|(?![a-z][a-z0-9+.-]*:))[^\s]+$/i.test(trimmed)) {
+      return trimmed.startsWith('/') || trimmed.startsWith('.') ? trimmed : `./${trimmed}`;
+    }
+    return '';
+  };
   window.applySiteImages = function (map) {
     const hero = safeUrl(map && map.hero);
     if (hero) root.style.setProperty('--hero-image', `url("${hero}")`);

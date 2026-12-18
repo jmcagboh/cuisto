@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /compte.html
+
+Sitemap: https://cuisto-khaki.vercel.app/sitemap.xml

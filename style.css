@@ -208,7 +208,7 @@ html { background: var(--surface); }
     margin-bottom: 12px;
 }
 
-.app-launch h1 {
+.app-launch .launch-title {
     font-size: 2.1rem;
     margin-bottom: 12px;
 }
@@ -884,7 +884,7 @@ section{
 }
 
 .temoignage{
-    background-image: url(./images/p3.jpg);
+    background-color: #00382a;
 }
 
 .temoignage .contenu{
@@ -2304,8 +2304,7 @@ header.sticky .menuToggle.active { background-color: rgba(0, 106, 78, 0.22); }
 .temoignage {
     position: relative;
     background:
-        linear-gradient(160deg, rgba(0, 42, 31, 0.93) 0%, rgba(0, 106, 78, 0.86) 55%, rgba(20, 20, 20, 0.92) 100%),
-        url(./images/p3.jpg) center / cover no-repeat;
+        linear-gradient(160deg, rgba(0, 42, 31, 0.93) 0%, rgba(0, 106, 78, 0.86) 55%, rgba(20, 20, 20, 0.92) 100%);
     background-color: #00382a;
     overflow: hidden;
 }

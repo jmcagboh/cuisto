@@ -14,7 +14,7 @@ const carteGrid = document.getElementById('carteGrid');
 const WA_NUMBER = window.SITE?.whatsapp || '22871645867';
 const SITE_LABEL = window.SITE?.name || 'Cuisto';
 const money = (value) => `${Number(value || 0).toLocaleString('fr-FR')} FCFA`;
-const imageUrl = (url) => (!url ? '' : /^(https?:|\/|\.)/.test(url) ? url : `./${url}`);
+const imageUrl = (url) => (window.safeImageUrl ? window.safeImageUrl(url) : '');
 let currentUser = null;
 
 /* ---------- notification ---------- */

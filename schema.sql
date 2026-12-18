@@ -588,3 +588,65 @@ create policy site_images_admin_delete on public.site_images for delete to authe
 revoke all on public.site_images from anon, authenticated;
 grant select on public.site_images to anon, authenticated;
 grant insert, update, delete on public.site_images to authenticated;
+
+-- ============================================================
+-- Anti-spam : bloque les envois en rafale (même e-mail / même téléphone)
+-- pour éviter qu'un robot ne remplisse la base ou ne déclenche une
+-- avalanche d'alertes e-mail (audit de sécurité du 2026-11-20).
+-- ============================================================
+create or replace function public.throttle_contact_messages()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if (select count(*) from public.contact_messages
+      where email = new.email and created_at > now() - interval '10 minutes') >= 3 then
+    raise exception 'Trop de messages envoyés récemment, réessayez dans quelques minutes.';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists trg_throttle_contact on public.contact_messages;
+create trigger trg_throttle_contact
+    before insert on public.contact_messages
+    for each row execute function public.throttle_contact_messages();
+
+create or replace function public.throttle_reservations()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if (select count(*) from public.reservations
+      where phone = new.phone and created_at > now() - interval '10 minutes') >= 3 then
+    raise exception 'Trop de demandes de réservation récentes pour ce numéro, réessayez dans quelques minutes.';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists trg_throttle_reservations on public.reservations;
+create trigger trg_throttle_reservations
+    before insert on public.reservations
+    for each row execute function public.throttle_reservations();
+
+create or replace function public.throttle_orders()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if (select count(*) from public.orders
+      where customer_phone = new.customer_phone and created_at > now() - interval '10 minutes') >= 5 then
+    raise exception 'Trop de commandes récentes pour ce numéro, réessayez dans quelques minutes.';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists trg_throttle_orders on public.orders;
+create trigger trg_throttle_orders
+    before insert on public.orders
+    for each row execute function public.throttle_orders();

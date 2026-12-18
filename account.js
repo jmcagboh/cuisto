@@ -61,8 +61,8 @@ function authError(error) {
   if (/failed to fetch|network|load failed/i.test(text)) return 'Connexion au serveur impossible. Vérifiez votre connexion Internet.';
   if (/invalid api key|apikey|jwt/i.test(text)) return 'Clé Supabase invalide : vérifiez config.js.';
   if (/database error/i.test(text)) return 'Erreur de base de données : relancez schema.sql dans Supabase.';
-  // cause réelle affichée pour faciliter le diagnostic
-  return `Une erreur est survenue${text ? ` (${text})` : ''}. Réessayez.`;
+  if (error) console.error('Erreur Auth :', error);
+  return 'Une erreur est survenue. Réessayez.';
 }
 
 /* ---------- vue client connecté ---------- */

@@ -526,29 +526,46 @@ function generateRound() {
 
   if (useClue) {
     questionLabel.textContent = 'Quel plat correspond à cette description ?';
-    questionBody.innerHTML = '';
+    questionBody.replaceChildren();
     const clue = document.createElement('h3');
     clue.className = 'game-clue';
     clue.textContent = `« ${target.clue} »`;
     questionBody.append(clue);
     gameBoard.className = 'game-board photos';
-    gameBoard.innerHTML = choices.map((d) => `
-      <button type="button" class="dish-card photo" data-key="${d.key}" aria-label="${d.name}">
-        <img src="${d.img}" alt="" width="220" height="140">
-      </button>`).join('');
+    gameBoard.replaceChildren(...choices.map((d) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dish-card photo';
+      btn.dataset.key = d.key;
+      btn.setAttribute('aria-label', d.name);
+      const img = document.createElement('img');
+      img.src = imageSrc(d.img);
+      img.alt = '';
+      img.width = 220;
+      img.height = 140;
+      btn.append(img);
+      return btn;
+    }));
   } else {
     questionLabel.textContent = 'Quel est ce plat ?';
-    questionBody.innerHTML = '';
+    questionBody.replaceChildren();
     const photo = document.createElement('img');
     photo.className = 'game-photo';
-    photo.src = target.img;
+    photo.src = imageSrc(target.img);
     photo.alt = 'Photo du plat à reconnaître';
     questionBody.append(photo);
     gameBoard.className = 'game-board names';
-    gameBoard.innerHTML = choices.map((d) => `
-      <button type="button" class="dish-card name" data-key="${d.key}">
-        <span class="dish-label">${d.name}</span>
-      </button>`).join('');
+    gameBoard.replaceChildren(...choices.map((d) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dish-card name';
+      btn.dataset.key = d.key;
+      const span = document.createElement('span');
+      span.className = 'dish-label';
+      span.textContent = d.name;
+      btn.append(span);
+      return btn;
+    }));
   }
 }
 
@@ -591,7 +608,7 @@ gameBoard?.addEventListener('click', (event) => {
     timeLeft = Math.max(1, timeLeft - 2);
     missed.add(current.key);
     card.classList.add('wrong');
-    gameBoard.querySelector(`[data-key="${current.key}"]`)?.classList.add('right');
+    [...gameBoard.querySelectorAll('.dish-card')].find((el) => el.dataset.key === current.key)?.classList.add('right');
     setMessage(`Raté : c’était ${current.name}.`);
   }
   updateScoreboard();
@@ -619,7 +636,9 @@ async function endGame() {
   startGameBtn.textContent = 'Rejouer';
   setMessage('');
   questionLabel.textContent = 'Partie terminée';
-  questionBody.innerHTML = `<h3>${finalScore} points</h3>`;
+  const scoreHeading = document.createElement('h3');
+  scoreHeading.textContent = `${finalScore} points`;
+  questionBody.replaceChildren(scoreHeading);
 
   const tier = tierFor(finalScore);
   const next = TIERS.find((t) => finalScore < t.points);
@@ -627,10 +646,21 @@ async function endGame() {
   const result = document.createElement('div');
   result.className = 'game-result';
   gameBoard.className = 'game-board';
-  gameBoard.innerHTML = '';
-  gameBoard.append(result);
+  gameBoard.replaceChildren(result);
 
-  const line = (html) => { const p = document.createElement('p'); p.innerHTML = html; result.append(p); return p; };
+  const line = (...parts) => {
+    const p = document.createElement('p');
+    parts.forEach((part) => {
+      if (typeof part === 'string') p.append(part);
+      else if (part && part.strong) {
+        const s = document.createElement('strong');
+        s.textContent = part.strong;
+        p.append(s);
+      }
+    });
+    result.append(p);
+    return p;
+  };
   const button = (label, onClick, secondary = false) => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -642,10 +672,10 @@ async function endGame() {
   };
 
   if (!tier) {
-    line(`Il vous manquait <strong>${next.points - finalScore} points</strong> pour gagner −${next.percent} % sur votre commande. Retentez votre chance !`);
+    line('Il vous manquait ', { strong: `${next.points - finalScore} points` }, ` pour gagner −${next.percent} % sur votre commande. Retentez votre chance !`);
   } else if (!currentUser) {
     try { localStorage.setItem('cuistoPendingScore', JSON.stringify({ score: finalScore, at: Date.now() })); } catch { /* ignoré */ }
-    line(`Bravo ! Vous avez gagné <strong>−${tier.percent} %</strong> sur une commande.`);
+    line('Bravo ! Vous avez gagné ', { strong: `−${tier.percent} %` }, ' sur une commande.');
     line('Connectez-vous ou créez un compte pour débloquer cette récompense (valable 1 heure).');
     const a = document.createElement('a');
     a.className = 'btn1';
@@ -661,9 +691,9 @@ async function endGame() {
     } else if (reward.already && reward.used) {
       line('Vous avez déjà utilisé votre récompense du jour. Revenez demain pour en gagner une autre !');
     } else if (reward.already) {
-      line(`Vous avez déjà une récompense active : <strong>−${reward.percent} %</strong> sur votre prochaine commande.`);
+      line('Vous avez déjà une récompense active : ', { strong: `−${reward.percent} %` }, ' sur votre prochaine commande.');
     } else {
-      line(`Récompense gagnée : <strong>−${reward.percent} %</strong> sur votre prochaine commande (valable 24 h).`);
+      line('Récompense gagnée : ', { strong: `−${reward.percent} %` }, ' sur votre prochaine commande (valable 24 h).');
     }
     if (reward && !(reward.already && reward.used)) {
       button('Utiliser ma récompense', () => document.getElementById('commande')?.scrollIntoView({ behavior: 'smooth' }));
@@ -671,10 +701,10 @@ async function endGame() {
   }
 
   if (missedDishes.length) {
-    line(`À retenir : <strong>${missedDishes.map((d) => d.name).join(', ')}</strong>.`);
+    line('À retenir : ', { strong: missedDishes.map((d) => d.name).join(', ') }, '.');
     const first = missedDishes[0];
     button(`Commander : ${first.name}`, () => {
-      document.querySelector(`#menu .box[data-dish="${first.key}"]`)?.click();
+      [...document.querySelectorAll('#menu .box')].find((el) => (el.dataset.slug || el.dataset.dish) === first.key)?.click();
       document.getElementById('commande')?.scrollIntoView({ behavior: 'smooth' });
     }, true);
   } else if (finalScore > 0) {
@@ -822,7 +852,7 @@ try {
 
 /* ---------- Menu et commande chargés depuis Supabase (gérés dans l'administration) ----------
    Le HTML contient déjà le menu de départ : il reste affiché si la base est injoignable. */
-const imageSrc = (url) => (!url ? '' : /^(https?:|\/|\.)/.test(url) ? url : `./${url}`);
+const imageSrc = (url) => (window.safeImageUrl ? window.safeImageUrl(url) : '');
 
 function buildMenuBox(dish) {
   const box = document.createElement('div');

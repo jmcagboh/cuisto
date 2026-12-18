@@ -27,6 +27,7 @@ Deno.serve(async (req) => {
 
   // 1) le secret partagé doit correspondre à celui de la base
   const secret = req.headers.get('x-notify-secret') ?? '';
+  if (!secret) return new Response('Forbidden', { status: 403 });
   const url = Deno.env.get('SUPABASE_URL')!;
   const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
   const check = await fetch(`${url}/rest/v1/rpc/check_notify_secret`, {
@@ -41,10 +42,16 @@ Deno.serve(async (req) => {
   const to = Deno.env.get('ADMIN_EMAIL');
   if (!resendKey || !to) return new Response(JSON.stringify({ sent: false, reason: 'RESEND_API_KEY ou ADMIN_EMAIL manquant' }), { status: 200 });
 
-  const { table, record } = await req.json();
+  let payload: { table?: unknown; record?: Record<string, unknown> };
+  try {
+    payload = await req.json();
+  } catch {
+    return new Response('Bad Request', { status: 400 });
+  }
+  const { table, record } = payload;
   const { subject, lines } = build(String(table), record || {});
   const rows = lines.filter(Boolean);
-  const html = `<div style="font-family:Arial,sans-serif;max-width:480px"><h2 style="color:#c0392b">${esc(subject)}</h2>${rows.map((l) => `<p style="margin:4px 0">${esc(l)}</p>`).join('')}<p style="margin-top:18px"><a href="https://jmcagboh.github.io/cuisto/admin.html">Ouvrir l'administration</a></p></div>`;
+  const html = `<div style="font-family:Arial,sans-serif;max-width:480px"><h2 style="color:#c0392b">${esc(subject)}</h2>${rows.map((l) => `<p style="margin:4px 0">${esc(l)}</p>`).join('')}<p style="margin-top:18px"><a href="https://cuisto-khaki.vercel.app/admin.html">Ouvrir l'administration</a></p></div>`;
 
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',

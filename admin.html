@@ -416,7 +416,7 @@
         /* ---------- menu : plats, prix, photos ---------- */
         const slugify = (name) => String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
             .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'plat';
-        const photoSrc = (url) => (!url ? '' : /^(https?:|\/|\.)/.test(url) ? url : `../${url}`.replace('../', './'));
+        const photoSrc = (url) => (window.safeImageUrl ? window.safeImageUrl(url) : '');
 
         function dishCard(d, isNew = false) {
             const id = isNew ? 'new' : d.slug;
@@ -596,7 +596,7 @@
             $('siteImages').innerHTML = SITE_SLOTS.map((slot) => {
                 const custom = siteImageMap.get(slot.key);
                 return `<div class="site-photo" data-key="${slot.key}">
-                    <img src="${esc(custom || photoSrc(slot.fallback))}" alt="">
+                    <img src="${esc(photoSrc(custom || slot.fallback))}" alt="">
                     <div class="site-photo-info">
                         <strong>${esc(slot.label)}</strong>
                         <p>${esc(slot.hint)} ${custom ? 'Photo personnalisée.' : 'Photo d\'origine du site.'}</p>

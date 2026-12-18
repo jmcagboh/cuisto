@@ -4,6 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Cuisto : cuisine africaine à Lomé. Menu, commande à emporter ou en livraison, réservation de table.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cuisto-khaki.vercel.app/">
+    <meta property="og:type" content="restaurant">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Cuisto">
+    <meta property="og:title" content="Cuisto - Restaurant togolais à Lomé">
+    <meta property="og:description" content="Cuisto : cuisine africaine à Lomé. Menu, commande à emporter ou en livraison, réservation de table.">
+    <meta property="og:url" content="https://cuisto-khaki.vercel.app/">
+    <meta property="og:image" content="https://cuisto-khaki.vercel.app/images/acueil.jpg">
+    <meta property="og:image:alt" content="Plats de cuisine togolaise et africaine chez Cuisto">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cuisto - Restaurant togolais à Lomé">
+    <meta name="twitter:description" content="Cuisto : cuisine africaine à Lomé. Menu, commande à emporter ou en livraison, réservation de table.">
+    <meta name="twitter:image" content="https://cuisto-khaki.vercel.app/images/acueil.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Cuisto",
+      "description": "Restaurant de cuisine togolaise et africaine à Lomé : menu, commande à emporter ou en livraison et réservation de table.",
+      "url": "https://cuisto-khaki.vercel.app/",
+      "image": "https://cuisto-khaki.vercel.app/images/acueil.jpg",
+      "telephone": "+22871645867",
+      "servesCuisine": ["Togolaise", "Africaine"],
+      "priceRange": "1000-5000 FCFA",
+      "menu": "https://cuisto-khaki.vercel.app/plats.html",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lomé",
+        "addressCountry": "TG"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "10:00",
+          "closes": "23:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Sunday",
+          "opens": "12:00",
+          "closes": "20:00"
+        }
+      ]
+    }
+    </script>
     <script>document.documentElement.classList.add('js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +77,7 @@
         <div class="app-launch" id="appLaunch">
             <div class="launch-logo" data-site-initial>C</div>
             <p class="launch-tag">Cuisto</p>
-            <h1>Bienvenue chef !</h1>
+            <p class="launch-title">Bienvenue chef !</p>
             <p>Prêt à tester ton coup de cœur culinaire ?</p>
             <button id="appStartBtn" class="primary-btn">Jouer</button>
         </div>

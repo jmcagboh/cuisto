@@ -168,7 +168,6 @@ Pousser le dossier sur GitHub, puis activer **GitHub Pages** sur la branche prin
 
 ## À faire / idées
 
-- Renseigner `instagram` dans `site.config.js` (laissé vide, l'icône est masquée).
 - Activer « Leaked password protection » dans Supabase (Authentication → Sign In / Providers → Email → Password security) : refuse les mots de passe déjà piratés. Cette option peut être réservée aux offres payantes.
 - Alertes e-mail : saisir les secrets `RESEND_API_KEY` et `ADMIN_EMAIL` dans Supabase (Edge Functions → Secrets). Telegram/WhatsApp automatique non utilisés.
 - Remplacer les descriptions provisoires (chefs, Veyi, Pokoumè).
@@ -186,3 +185,9 @@ L’emblème s’affiche devant le nom dans la barre de navigation (CSS `.logo::
 - Menu ordinateur : espacement réduit (CSS responsive), tout tient sur une ligne, « À propos » ne se coupe plus (testé de 769 à 1280 px).
 - Bouton d'appel : icône recentrée optiquement.
 - Application installable (PWA) : `manifest.webmanifest`, `sw.js` (service worker minimal, sans cache), dossier `icons/` (192, 512, maskable, apple-touch-icon), balises ajoutées aux 6 pages. Sur téléphone : menu du navigateur → « Ajouter à l'écran d'accueil » / « Installer l'application ».
+
+### 2026-11-20 — Audit de sécurité
+- Vérification complète : policies RLS de toutes les tables, fonctions `SECURITY DEFINER` (`create_order`, `claim_game_reward`, `is_admin`), bucket de stockage, secrets côté client (seule la clé publique est présente, correct). Aucune faille critique trouvée.
+- Garde-fous déjà en place et confirmés solides : `orders.total >= 0`, `order_items.quantity` limité à 1–20 (empêche de manipuler le prix avec une quantité négative ou nulle), récompense de jeu verrouillée en base au moment de la commande (`for update`) pour empêcher une double utilisation.
+- Ajout d'un **anti-spam** : plus de 3 messages de contact ou demandes de réservation (ou 5 commandes) avec le même e-mail/téléphone en 10 minutes sont refusés. Empêche un robot de remplir la base ou de déclencher une avalanche d'alertes e-mail.
+- Recommandation en attente (réglage du tableau de bord, pas du code) : activer la « protection contre les mots de passe compromis » dans Supabase → Authentication → Policies.
