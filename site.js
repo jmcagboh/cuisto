@@ -96,7 +96,7 @@
     if (hero) root.style.setProperty('--hero-image', `url("${hero}")`);
   }
 
-  const DEFAULT_NAME = 'Cuisto';
+  const DEFAULT_NAME = 'Cuisto 228';
 
   function replaceName(text) {
     return text.split(DEFAULT_NAME).join(S.name);
@@ -123,11 +123,21 @@
   }
 
   function applyLogo() {
+    const match = S.name.match(/^(.*?)\s+(\d{2,4})$/);
+    const mainName = match ? match[1] : S.name;
+    const code = match ? match[2] : '';
     document.querySelectorAll('[data-logo]').forEach((el) => {
       const split = Number(el.dataset.split || S.logoSplit || 1);
       const first = document.createElement('span');
-      first.textContent = S.name.slice(0, split);
-      el.replaceChildren(first, document.createTextNode(S.name.slice(split)));
+      first.textContent = mainName.slice(0, split);
+      const nodes = [first, document.createTextNode(mainName.slice(split))];
+      if (code) {
+        const badge = document.createElement('em');
+        badge.className = 'logo-code';
+        badge.textContent = code;
+        nodes.push(document.createTextNode(' '), badge);
+      }
+      el.replaceChildren(...nodes);
     });
     document.querySelectorAll('[data-site-initial]').forEach((el) => { el.textContent = S.name.charAt(0).toUpperCase(); });
   }

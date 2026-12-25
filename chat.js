@@ -4,7 +4,7 @@
    - Visiteur sans compte : le message s'ouvre dans WhatsApp, la conversation reste sur l'appareil.
    ============================================================ */
 const WHATSAPP_NUMBER = window.SITE?.whatsapp || '22871645867';
-const SITE_NAME = window.SITE?.name || 'Cuisto';
+const SITE_NAME = window.SITE?.name || 'Cuisto 228';
 const STORAGE_KEY = 'cuistoChat';
 const NAME_KEY = 'cuistoChatName';
 

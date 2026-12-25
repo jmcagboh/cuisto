@@ -1,7 +1,7 @@
 {
-  "name": "Cuisto - Cuisine africaine",
-  "short_name": "Cuisto",
-  "description": "Menu, commande, réservation et jeu du restaurant Cuisto.",
+  "name": "Cuisto 228 - Restaurant togolais à Lomé",
+  "short_name": "Cuisto 228",
+  "description": "Menu, commande, réservation et jeu du restaurant togolais Cuisto 228 à Lomé.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

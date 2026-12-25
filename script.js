@@ -5,7 +5,7 @@
    si l'enregistrement échoue, WhatsApp reste le moyen d'envoi.
    ============================================================ */
 const WHATSAPP_NUMBER = window.SITE?.whatsapp || '22871645867';
-const SITE_NAME = window.SITE?.name || 'Cuisto';
+const SITE_NAME = window.SITE?.name || 'Cuisto 228';
 
 /* ---------- utilitaires ---------- */
 function setStatus(element, text, isError = false) {

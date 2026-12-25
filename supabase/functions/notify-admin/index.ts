@@ -56,7 +56,7 @@ Deno.serve(async (req) => {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: 'Cuisto <onboarding@resend.dev>', to: [to], subject: `🔔 ${subject}`, html }),
+    body: JSON.stringify({ from: 'Cuisto 228 <onboarding@resend.dev>', to: [to], subject: `🔔 ${subject}`, html }),
   });
   return new Response(JSON.stringify({ sent: res.ok, status: res.status }), { status: 200 });
 });

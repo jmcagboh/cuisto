@@ -5,8 +5,8 @@
    ============================================================ */
 window.SITE = {
   // --- Identité ---
-  name: 'Cuisto',              // nom affiché partout (logo, titres, messages WhatsApp…)
-  logoSplit: 3,                // nombre de lettres colorées au début du logo : « Cui|sto »
+  name: 'Cuisto 228',          // nom affiché partout (logo, titres, messages WhatsApp…)
+  logoSplit: 3,                // nombre de lettres colorées au début du logo : « Cui|sto 228 »
   author: 'jmc AGBOH',         // signature du pied de page
 
   // --- Contact ---

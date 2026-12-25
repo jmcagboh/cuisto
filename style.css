@@ -2702,6 +2702,47 @@ label.admin-button { display: inline-block; text-align: center; box-sizing: bord
 header:not(.sticky) .logo span { color: var(--mint); }
 header.sticky .logo span { color: var(--brand); }
 
+/* badge « 228 » du logo et mise en valeur du nom dans la bannière */
+.logo-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-style: normal;
+    font-size: 0.46em;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    padding: 0.28em 0.58em;
+    margin-left: 0.14em;
+    border-radius: 999px;
+    vertical-align: middle;
+    transform: translateY(-0.14em);
+    background: linear-gradient(135deg, var(--accent), #e06d00);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(251, 145, 31, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.logo:hover .logo-code,
+.auth-logo:hover .logo-code {
+    transform: translateY(-0.2em) scale(1.04);
+    box-shadow: 0 6px 16px rgba(251, 145, 31, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+.launch-tag .logo-code {
+    font-size: 0.72em;
+    letter-spacing: 0.06em;
+    transform: translateY(-0.08em);
+}
+.baniere .contenu h1 .hero-brand {
+    display: inline-block;
+    background: linear-gradient(120deg, #ffffff 10%, var(--mint) 55%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.35));
+}
+
 /* menu ordinateur : espacement réduit pour tout tenir sur une ligne (« À propos » ne se coupe plus) */
 @media (min-width: 769px) {
     header .navbar li { margin: 0 clamp(4px, 1vw, 16px); }
@@ -2781,7 +2822,14 @@ header.sticky .logo span { color: var(--brand); }
 }
 .admin-nav button { width: 100%; }
 .admin-page [data-admin-only][hidden] { display: none !important; }
-.admin-nav a > span:first-child, .admin-nav button > span:first-child, .admin-sidebar-bottom a > span, .admin-sidebar-bottom button > span { width: 20px; color: #85b4a1; font-size: 1.15rem; text-align: center; }
+.admin-nav a > span:first-child, .admin-nav button > span:first-child, .admin-sidebar-bottom a > span, .admin-sidebar-bottom button > span { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex-shrink: 0; color: #85b4a1; }
+.admin-ico { width: 18px; height: 18px; display: block; flex-shrink: 0; }
+.admin-tools .admin-button, .admin-overview-cta { display: inline-flex; align-items: center; gap: 7px; }
+.admin-tools .admin-button .admin-ico, .admin-overview-cta .admin-ico { width: 15px; height: 15px; }
+.admin-stat-icon .admin-ico { width: 20px; height: 20px; }
+.admin-shortcut-icon .admin-ico { width: 18px; height: 18px; }
+.admin-shortcut-arrow { display: inline-flex; align-items: center; color: var(--brand); }
+.admin-shortcut-arrow .admin-ico { width: 16px; height: 16px; }
 .admin-nav a:hover, .admin-nav button:hover, .admin-nav a.active, .admin-nav button.active, .admin-sidebar-bottom a:hover, .admin-sidebar-bottom button:hover { background: var(--admin-sidebar-hover); color: #fff; }
 .admin-nav a.active, .admin-nav button.active { box-shadow: inset 3px 0 #48c79b; }
 .admin-nav .admin-nav-count { width: auto; min-width: 22px; margin-left: auto; padding: 2px 7px; border-radius: 999px; background: #e48637; color: #fff; font-size: .72rem; font-weight: 700; text-align: center; }
@@ -2863,7 +2911,6 @@ header.sticky .logo span { color: var(--brand); }
 .admin-shortcuts strong, .admin-shortcuts small { display: block; }
 .admin-shortcuts strong { font-size: .84rem; }
 .admin-shortcuts small { margin-top: 4px; color: var(--admin-muted); font-size: .72rem; line-height: 1.45; }
-.admin-shortcut-arrow { color: var(--brand); font-size: 1.1rem; }
 .admin-page .auth-message { text-align: left; }
 .admin-page :is(button, a, input, select):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .admin-page [data-admin-panel][hidden] { display: none !important; }
